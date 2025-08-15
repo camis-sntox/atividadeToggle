@@ -12,17 +12,34 @@
             <img src="https://curitibacult.com.br/wp-content/uploads/2020/02/buraco-do-padre-ponta-grossa-1024x768.jpg" alt="Uma imagem por dentro do ponto turístico Buraco do Padre, em Ponta Grossa">
             <div class="texto">
                 <h3>Buraco do Padre</h3>
-                <p>Um excelente local turístico.</p>
+                <p>Um local para viver experiências com a natureza.</p>
                 <button>Saiba mais</button>
-
+            </div>
+        </article>
+        <article class="cartao">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRt1EpOc81IG_v_1hPDC7XkwvcyYUeuSJIMdg&s" alt="Uma imagem das Cataratas do Iguaçu, em Foz do Iguaçu">
+            <div class="texto">
+                <h3>Cataratas do Iguaçu</h3>
+                <p>Maior conjunto de quedas d'água do mundo.</p>
+                <button>Saiba mais</button>
             </div>
         </article>
     </main>
-    <button class="alternar" onclick="esconder()">Alternar</button>
+    <button class="alternar" onclick="esconder()">ALTERNAR</button>
     <script>
         function esconder(){
-            var element = document.getElementById("cartoes");
-            elemento.classList.toggle("desativa");
+            var cartao = document.querySelector(".cartoes");
+            cartao.classList.toggle("desativa");
+            const cartoes = document.getElementById("cartoes");
+            const botao = document.querySelector('.alternar');
+        }
+        let indice = 0;
+
+function esconder() {
+        let cartoes = document.querySelectorAll(".cartao");
+        cartoes.forEach(c => c.classList.remove("desativa"));
+        cartoes[indice].classList.add("desativa");
+        indice = (indice + 1) % cartoes.length;
         }
     </script>
 </body>
